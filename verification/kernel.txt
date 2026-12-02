@@ -1,0 +1,8 @@
+Standalone Lean kernel check: passed.
+Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+NiceDomination.matching_iff_domination depends on axioms: [propext, Classical.choice, Quot.sound].
+NiceDomination.subdivision_iff depends on axioms: [propext, Classical.choice, Quot.sound].
+The compiler printed linter notices about unused section variables.
+The checked result includes arbitrary finite color and triple index sets, right inverses choosing representatives, explicit integer column combinations, and the lower-bound range. The subdivision theorem checks the equivalence of feasibility for all edges subdivided once with a fresh zero-demand intermediate vertex per edge. The external complexity results are cited, not formalized here.
+Platform proof provenance: https://github.com/lefttosolve2/open-math-agents/pull/178342
+Submitted commit: 1c8c2763b4466e76f56dc2a5eeca4afe42e0aa97

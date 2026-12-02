@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three edge multipliers suffice for strong NP-completeness of quantized unbounded flow},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\title{Three edge multipliers suffice for strong NP-completeness of quantized unbounded flow}
+\author{Peiwei Wu \and Qian Peng}
+\date{The University of Melbourne\\[2pt]\small Correspondence: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}\\[4pt]December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An edge of an undirected network may carry any integer multiple of its prescribed weight, in either direction. Given a lower bound on the net inflow at each vertex, can all bounds be met? We show that this decision problem is strongly NP-complete even when the only edge weights are 6, 10 and 15 and every lower bound lies between $-21$ and $20$. The reduction from three-dimensional matching uses the three weights to force one unit of slack in each matching constraint. Subdividing the edges preserves feasibility, so the hardness holds also for simple bipartite graphs.
+\end{abstract}
+
+\section{The problem}
+Orient the edges of a finite undirected graph arbitrarily. An edge from $v$ to $u$ with weight $w$ contributes $wk(e_u-e_v)$ to the vector of net inflows, where $e_u$ is a coordinate vector and $k$ is an unrestricted integer. Let $L$ be the integer span of these weighted differences. Given $x\in\Z^V$, we ask whether $L$ contains a vector $y\ge x$ coordinatewise. The input consists of the vertex and edge lists, the integer weights, and $x$, with numerical data in binary.
+
+Pritchard posed this problem in 2011 in both lattice and flow form~\cite{mo,cs}. For unit weights, any zero-sum integer vector on a connected component can be routed along a spanning tree. Pritchard reported a polynomial-time algorithm when the weights form a chain under divisibility. Once two weights are incomparable, the flow on one edge can no longer be adjusted by a single unit of the other. Our reduction uses three pairwise incomparable weights.
+
+\begin{theorem}\label{th:main}
+Quantized unbounded flow is strongly NP-complete, even on simple bipartite graphs with edge weights in $\{6,10,15\}$ and vertex lower bounds in $[-21,20]$.
+\end{theorem}
+
+There is a recent route to ordinary NP-hardness. Di Summa~\cite{di} constructs hard cyclic systems $p_i t_i-q_i t_{i+1}\le b_i$, with $p_i,q_i\in\{2,3\}$ and $\prod_i p_i=\prod_i q_i$. Scale row $i$ by $s_i>0$ with $s_i p_i=s_{i-1}q_{i-1}$, cyclically. The product equality makes the scaling consistent. One can choose
+\[
+s_i=\Bigl(\prod_{j<i}q_j\Bigr)\Bigl(\prod_{j>i}p_j\Bigr)
+\]
+for $1\le i\le n$. After changing signs, the scaled columns are weighted vertex differences, and the scaled system is an equivalent instance of Pritchard's problem on a cycle. The scales have polynomial bit length, but their values can grow exponentially. Theorem~\ref{th:main} establishes hardness with constant numerical data; our hard graphs need not be cycles.
+
+\section{Encoding a matching}
+An instance of three-dimensional matching consists of disjoint sets $U_1,U_2,U_3$ of size $q$ and an explicit set $E\subseteq U_1\times U_2\times U_3$ of allowed triples. A perfect matching covers each element exactly once. This is Karp's NP-complete problem~\cite{karp}. An element in no triple immediately gives a negative instance, which we map to one isolated vertex with demand $1$.
+
+For the other instances, take one network vertex for each $e\in E$. The triples containing any one element of $U_i$ form an \emph{$i$-fiber}. Choose one representative in each fiber. Write $A,B,C\in\{0,1\}^{E}$ for the indicators of the representatives in the three colors respectively. In each fiber join every other triple to the representative by a star edge. The first, second and third colors receive weights $15$, $10$ and $6$, respectively. Set the lower bounds to
+\[
+                       x=-15A+20B-6C.
+\]
+Each coordinate lies in $[-21,20]$, and $\sum_e x_e=-q$. The construction produces at most $3|E|$ edges; representatives can be chosen during a scan of the triples.
+
+The three weights were chosen so that, for each color, a different prime divides the weights of both other colors. The sum of the net inflows on a first-color fiber therefore vanishes modulo $2$: its own star is internal, and every crossing edge has even weight. The same argument gives a multiple of $3$ on second-color fibers and a multiple of $5$ on third-color fibers. The lower bounds arrange that a feasible flow leaves positive slack in each fiber, although the entire network has only $q$ units to spare.
+
+\begin{lemma}\label{lem:equiv}
+The constructed instance is feasible if and only if the triples admit a perfect matching.
+\end{lemma}
+\begin{proof}
+Let $z$ be the indicator of a perfect matching. On each first-color fiber, $z-A$ sums to zero. A star routes any integer vector of sum zero on its vertices: route each leaf's required amount on its unique edge, and the center receives the remaining balance. Thus $15(z-A)$ belongs to $L$. Similarly $-20(z-B)$ belongs to $L$ using the weight-$10$ stars, and $6(z-C)$ using the weight-$6$ stars. Adding yields
+\[
+                   15(z-A)-20(z-B)+6(z-C)=x+z.
+\]
+Since $z\ge0$, this is a feasible net inflow.
+
+Conversely, let $y\in L$ dominate $x$ and put $z=y-x$. The entries of $z$ are nonnegative integers and sum to $q$, because every generator sums to zero. On a first-color fiber, the sum of $y$ is even. Of the three terms in $x$, only $-15A$ contributes modulo $2$, and the fiber contains one first-color representative. Hence the sum of $z$ is $1$ modulo $2$. On a second-color fiber, $20B$ contributes $20$ modulo $3$, giving $-20\equiv1\pmod 3$ for the slack. On a third-color fiber, $-6C$ contributes $-6$ modulo $5$, giving $6\equiv1\pmod 5$. Every fiber has slack at least one. Within each color the $q$ fibers partition the triples, so each fiber has slack exactly one. Each $z_e$ is consequently zero or one, and the triples with $z_e=1$ form a perfect matching.
+\end{proof}
+
+\clearpage
+\section{Subdivisions and certificates}
+The stars of different colors may put parallel edges between two triples. Replace each edge $uv$ of weight $w$ by a path $uav$ with a fresh vertex $a$, two edges of the same weight, and lower bound zero at $a$. An original flow gives a subdivided flow by sending the same amount on both edges. Conversely, in a feasible subdivided flow, the inflow at $a$ is a nonnegative multiple of $w$. Send this surplus back to $u$ along $au$. The inflow at $u$ increases and that at $a$ becomes zero. After doing this for every new vertex, the flows collapse to the original edges. The subdivided graph is simple and bipartite, and its size is linear in the edge list.
+
+It remains to show membership in NP for general binary inputs. Paseman observed in the discussion of~\cite{mo} that only finitely many zero-sum vectors can dominate $x$. In fact a certificate can specify just the slack $z$. If $S=-\sum_v x_v<0$, the instance is infeasible. Otherwise each entry of $z$ is between $0$ and $S$, and the entire vector has polynomial bit length. Verify nonnegativity, $\sum_v z_v=S$, and membership of $x+z$ in the integer column lattice. The last test uses a polynomial-time Hermite or Smith normal form algorithm~\cite{kb}. Together with Lemma~\ref{lem:equiv} and the constant bounds above, this proves Theorem~\ref{th:main}.
+
+\paragraph{Formal proof.} The accompanying Lean file checks Lemma~\ref{lem:equiv}, the coordinate bounds on $x$, and the equality between the star-flow formula and an explicit integer combination of generator columns. It also checks feasibility in both directions under subdivision of every edge. The NP-completeness of three-dimensional matching and the polynomial running time for integer normal forms are used through the references above.
+
+\paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng present this work jointly. Codex developed the matching reduction, checked its Lean formalization, traced the relation to the cyclic integer-programming result and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{di} M. Di Summa, \emph{Hardness of integer linear feasibility with cyclic support}, 2026. \href{https://arxiv.org/abs/2611.08304}{arXiv:2611.08304}.
+\bibitem{kb} R. Kannan and A. Bachem, Polynomial algorithms for computing the Smith and Hermite normal forms of an integer matrix, \emph{SIAM J. Comput.} \textbf{8} (1979), 499--507. \href{https://doi.org/10.1137/0208040}{doi:10.1137/0208040}.
+\bibitem{karp} R. M. Karp, Reducibility among combinatorial problems, in \emph{Complexity of Computer Computations}, Plenum, 1972, pp.~85--103. \href{https://doi.org/10.1007/978-1-4684-2001-2_9}{doi:10.1007/978-1-4684-2001-2\_9}.
+\bibitem{mo} D. Pritchard, \emph{Domination in Nice Lattices}, MathOverflow, 22 February 2011. \href{https://mathoverflow.net/questions/56281}{Question 56281 and comments}.
+\bibitem{cs} D. Pritchard, \emph{Quantized Unbounded Flow}, Theoretical Computer Science Stack Exchange, 24 February 2011. \href{https://cstheory.stackexchange.com/questions/5119}{Question 5119}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and its formal proof."
+title: "Three edge multipliers suffice for strong NP-completeness of quantized unbounded flow"
+type: article
+version: 1.0.0
+date-released: 2026-12-02
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    affiliation: The University of Melbourne
+    orcid: https://orcid.org/0009-0008-3096-1669
+  - family-names: Peng
+    given-names: Qian
+    affiliation: The University of Melbourne
+    orcid: https://orcid.org/0009-0009-2486-2485
+contact:
+  - family-names: Peng
+    given-names: Qian
+    affiliation: The University of Melbourne
+    orcid: https://orcid.org/0009-0009-2486-2485
+keywords:
+  - quantized flow
+  - integer programming
+  - strong NP-completeness
+  - three-dimensional matching
+  - integer lattices

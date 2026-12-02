@@ -1,0 +1,55 @@
+{
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "family_name": "Wu",
+        "given_name": "Peiwei",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": [
+        {
+          "name": "The University of Melbourne"
+        }
+      ]
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "family_name": "Peng",
+        "given_name": "Qian",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [
+        {
+          "name": "The University of Melbourne"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    "eng"
+  ],
+  "title": "Three edge multipliers suffice for strong NP-completeness of quantized unbounded flow",
+  "version": "1.0.0",
+  "publication_date": "2026-12-02",
+  "abstract": "An edge of an undirected network may carry any integer multiple of its prescribed weight, in either direction. Given a lower bound on the net inflow at each vertex, can all bounds be met? We show that this decision problem is strongly NP-complete even when the only edge weights are 6, 10 and 15 and every lower bound lies between -21 and 20. The reduction from three-dimensional matching uses the three weights to force one unit of slack in each matching constraint. Subdividing the edges preserves feasibility, so the hardness holds also for simple bipartite graphs.",
+  "keywords": [
+    "quantized flow",
+    "integer programming",
+    "strong NP-completeness",
+    "three-dimensional matching",
+    "integer lattices"
+  ],
+  "description": "Peiwei Wu and Qian Peng present this work jointly. Codex developed the matching reduction, checked its Lean formalization, traced the relation to the cyclic integer-programming result and drafted the manuscript."
+}
