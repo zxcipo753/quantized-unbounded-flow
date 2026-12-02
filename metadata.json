@@ -11,12 +11,7 @@
             "identifier": "0009-0008-3096-1669"
           }
         ]
-      },
-      "affiliations": [
-        {
-          "name": "The University of Melbourne"
-        }
-      ]
+      }
     },
     {
       "person_or_org": {
@@ -29,21 +24,16 @@
             "identifier": "0009-0009-2486-2485"
           }
         ]
-      },
-      "affiliations": [
-        {
-          "name": "The University of Melbourne"
-        }
-      ]
+      }
     }
   ],
   "languages": [
     "eng"
   ],
   "title": "Three edge multipliers suffice for strong NP-completeness of quantized unbounded flow",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publication_date": "2026-12-02",
-  "abstract": "An edge of an undirected network may carry any integer multiple of its prescribed weight, in either direction. Given a lower bound on the net inflow at each vertex, can all bounds be met? We show that this decision problem is strongly NP-complete even when the only edge weights are 6, 10 and 15 and every lower bound lies between -21 and 20. The reduction from three-dimensional matching uses the three weights to force one unit of slack in each matching constraint. Subdividing the edges preserves feasibility, so the hardness holds also for simple bipartite graphs.",
+  "abstract": "In quantized unbounded flow, each edge of an undirected graph carries an integer multiple of a prescribed weight, in either direction. We prove that meeting vertex lower bounds on net inflow is strongly NP-complete on simple bipartite graphs with edge weights in {6, 10, 15} and lower bounds between -21 and 20. Our reduction represents each allowed triple of a three-dimensional matching instance by one vertex. The three weights impose congruences on the slack in each coordinate class. The total slack then forces every class to contain exactly one selected triple.",
   "keywords": [
     "quantized flow",
     "integer programming",
@@ -51,5 +41,15 @@
     "three-dimensional matching",
     "integer lattices"
   ],
-  "description": "Peiwei Wu and Qian Peng present this work jointly. Codex developed the matching reduction, checked its Lean formalization, traced the relation to the cyclic integer-programming result and drafted the manuscript."
+  "description": "Peiwei Wu and Qian Peng present this work jointly. Codex developed the matching reduction, checked its Lean formalization, traced the relation to the cyclic integer-programming result, and drafted and revised the manuscript.",
+  "license": "cc-by-4.0",
+  "doi": "10.5281/zenodo.24746348",
+  "subject": "cs.CC",
+  "msc2020": [
+    "68Q17",
+    "90C35"
+  ],
+  "provenance": "Peiwei Wu and Qian Peng present this work jointly. Codex developed the matching reduction, checked its Lean formalization, traced the relation to the cyclic integer-programming result, and drafted and revised the manuscript.",
+  "primary_category": "cs.CC",
+  "repository": "https://github.com/zxcipo753/quantized-unbounded-flow"
 }

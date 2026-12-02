@@ -89,29 +89,39 @@ def Perfect (a b c : E → V) : Prop :=
   ∃ z : E → ℤ, (∀ e, z e = 0 ∨ z e = 1) ∧
     (∀ v, push a z v = 1) ∧ (∀ v, push b z v = 1) ∧ (∀ v, push c z v = 1)
 
-theorem reduction (a b c : E → V) (r s t : V → E)
-    (hr : Function.RightInverse r a) (hs : Function.RightInverse s b) (ht : Function.RightInverse t c) :
-    Perfect a b c ↔ ∃ f g h : E → ℤ, ∀ e, lower r s t e ≤ flow a b c r s t f g h e := by
+/-- Each feasible slack vector is itself a matching indicator, and every matching indicator occurs. -/
+theorem matching_indicator_iff_slack (a b c : E → V) (r s t : V → E)
+    (hr : Function.RightInverse r a) (hs : Function.RightInverse s b) (ht : Function.RightInverse t c)
+    (z₀ : E → ℤ) :
+    ((∀ e, z₀ e = 0 ∨ z₀ e = 1) ∧ (∀ v, push a z₀ v = 1) ∧
+     (∀ v, push b z₀ v = 1) ∧ (∀ v, push c z₀ v = 1)) ↔
+    (∀ e, 0 ≤ z₀ e) ∧ ∃ f g h : E → ℤ,
+      ∀ e, flow a b c r s t f g h e = lower r s t e + z₀ e := by
   constructor
-  · rintro ⟨z,hz,ha,hb,hc⟩
-    refine ⟨z,fun i => -2*z i,z,fun i => ?_⟩
-    have hb' : push b (fun i => -2*z i) = fun _ => -2 := by
+  · rintro ⟨hz,ha,hb,hc⟩
+    refine ⟨(fun i => by rcases hz i with h | h <;> omega), z₀, fun i => -2*z₀ i, z₀, fun i => ?_⟩
+    have hb' : push b (fun i => -2*z₀ i) = fun _ => -2 := by
       funext v
-      change push b (fun i => -2*z i) v = -2
-      have hh := push_linear b (-2) 0 0 z z z v
+      change push b (fun i => -2*z₀ i) v = -2
+      have hh := push_linear b (-2) 0 0 z₀ z₀ z₀ v
       simpa [hb] using hh
     have zB : push s (fun _ => (-2:ℤ)) i = -2 * anchor s i := by
       have hh := push_linear s (-2) 0 0 (fun _ => 1) (fun _ => 0) (fun _ => 0) i
       simpa [anchor] using hh
     unfold flow lower star
-    rw [show push a z = fun _ => 1 from funext ha, hb',show push c z = fun _ => 1 from funext hc,zB]
+    rw [show push a z₀ = fun _ => 1 from funext ha, hb',show push c z₀ = fun _ => 1 from funext hc,zB]
     unfold anchor
     rcases hz i with hi | hi <;> rw [hi] <;> linarith
-  · rintro ⟨f,g,h,feas⟩
+  · rintro ⟨nonneg,f,g,h,realize⟩
     let X := lower r s t
     let Y := flow a b c r s t f g h
     let z := fun e => Y e - X e
-    have pos (e : E) : 0 ≤ z e := sub_nonneg.mpr (feas e)
+    have hz (e : E) : z e = z₀ e := by
+      dsimp [z, Y, X]
+      rw [realize e]
+      ring
+    have pos (e : E) : 0 ≤ z e := (hz e).symm ▸ nonneg e
+    rw [← funext hz]
     have total : ∑ e, z e = Fintype.card V := by
       unfold z Y X flow lower
       simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,star_mass,anchor_mass]
@@ -145,7 +155,7 @@ theorem reduction (a b c : E → V) (r s t : V → E)
       rw [push_star ht,push_anchor ht] at m
       have n := push_nonneg c pos k
       omega
-    refine ⟨z,?_,a1,b1,c1⟩
+    refine ⟨?_,a1,b1,c1⟩
     intro e
     have v := a1 (a e)
     have bound := Finset.single_le_sum (f:=fun i => if a i = a e then z i else 0)
@@ -154,6 +164,18 @@ theorem reduction (a b c : E → V) (r s t : V → E)
     simp [v] at bound
     have := pos e
     omega
+
+theorem reduction (a b c : E → V) (r s t : V → E)
+    (hr : Function.RightInverse r a) (hs : Function.RightInverse s b) (ht : Function.RightInverse t c) :
+    Perfect a b c ↔ ∃ f g h : E → ℤ, ∀ e, lower r s t e ≤ flow a b c r s t f g h e := by
+  constructor
+  · rintro ⟨z, hz⟩
+    obtain ⟨hn,f,g,h,he⟩ := (matching_indicator_iff_slack a b c r s t hr hs ht z).mp hz
+    exact ⟨f, g, h, fun e => by rw [he e]; linarith [hn e]⟩
+  · rintro ⟨f,g,h,feas⟩
+    let z := fun e => flow a b c r s t f g h e - lower r s t e
+    refine ⟨z, (matching_indicator_iff_slack a b c r s t hr hs ht z).mpr ?_⟩
+    exact ⟨fun e => sub_nonneg.mpr (feas e), f, g, h, fun e => by dsimp [z]; ring⟩
 
 /-- A column with multiplier k on the arc joining i to j. A self-loop is a
 zero column and may be discarded. -/
@@ -252,6 +274,7 @@ theorem subdivision_iff (tail head : E → V) (w : E → ℤ) (d : V → ℤ) :
 
 end NiceDomination
 
+#print axioms NiceDomination.matching_indicator_iff_slack
 #print axioms NiceDomination.matching_iff_domination
 
 #print axioms NiceDomination.subdivision_iff
